@@ -6,13 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#02070b">
-  <title>CHARLIE AI COMPANION 9.0.12 | SERINA</title>
+  <title>CHARLIE AI COMPANION 10.0.0 | SERINA</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <script>
   (function(){
-    var version = "9.0.12";
+    var version = "10.0.0";
     var maxUrlAgeMs = 5 * 60 * 1000;
     var now = Date.now();
     var url;
@@ -418,7 +418,7 @@
     }
 
 
-    /* v9.0.12 futuristic initialization overlay */
+    /* v10.0.0 futuristic initialization overlay */
     .boot-overlay {
       position: fixed; inset: 0; z-index: 80; display: none;
       align-items: center; justify-content: center; padding: 24px;
@@ -614,7 +614,18 @@ body{background:radial-gradient(ellipse at 50% 35%,#063146,#020a12 70%)}
 html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!important}
 
 </style>
-</head>
+<style>
+.serion-modes{display:grid!important;grid-template-columns:repeat(4,1fr)!important}
+.serion-modes button{min-width:0!important;padding:4px 0!important;font-size:12px!important}
+#reactor{touch-action:none;-webkit-touch-callout:none;user-select:none}
+@media(max-height:620px),(max-width:360px){
+#app .main{display:block!important;overflow-y:auto!important;text-align:center}
+#app .stats,#app #wakeStatus901{display:none!important}
+#app #reactor{width:112px!important;height:95px!important;min-height:95px!important;margin:3px auto!important;transform:none!important}
+#reactor svg{max-height:100%!important;width:100%!important}
+#app #stateTitle,#app #stateSub{position:static!important;margin:4px auto!important;line-height:1.3!important}
+#app .message-box{text-align:left;max-height:none!important}
+}</style></head>
 
 <body>
 <div id="app">
@@ -626,7 +637,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 
     <div class="header-right">
       <div class="online-dot"></div>
-      <div class="online-text" id="onlineText">BOOTING V9.0.12</div>
+      <div class="online-text" id="onlineText">BOOTING V10.0.0</div>
       <button class="settings-btn" type="button" onclick="toggleSettings()">⚙</button>
     </div>
   </div>
@@ -646,7 +657,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     </div>
   </div>
 
-  <div class="main">
+  <button hidden id="stop10" style="background:#084559;color:white;padding:8px;border:1px solid cyan"></button><div class="main">
     <div class="reactor" id="reactor" role="button" tabindex="0" aria-label="チャーリーを2回タップして音声入力" aria-describedby="wakeStatus901">
       <svg class="serion-pet" viewBox="0 0 320 250" role="img" aria-label="青い光の生き物チャーリー">
 <defs><radialGradient id="petBlue" cx="36%" cy="24%" r="78%"><stop stop-color="#d8ffff"/><stop offset=".35" stop-color="#5ee4ff"/><stop offset=".72" stop-color="#128bc5"/><stop offset="1" stop-color="#07567e"/></radialGradient><linearGradient id="petFin" x2="0" y2="1"><stop stop-color="#9ffbff" stop-opacity=".8"/><stop offset="1" stop-color="#0473be" stop-opacity=".25"/></linearGradient></defs>
@@ -669,13 +680,13 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
   <div class="footer">
     <div class="clap-status">
       <span class="clap-dot"></span>
-      <span id="clapLabel">DOUBLE TAP: CHARLIE</span>
+      <span id="clapLabel">CHARLIE • VOICE</span>
     </div>
 
     <div class="agent-controls" id="captureControls850" style="display:none"><span id="recordStatus850" role="status">録音中</span><button type="button" onclick="cancelVoice850()">録音取消</button></div>
 <div class="agent-controls" id="confirmControls850" style="display:none"><button type="button" onclick="confirmAgent850('はい')">はい・確定</button><button type="button" onclick="confirmAgent850('いいえ')">いいえ・取消</button></div>
 <div class="agent-controls"><button type="button" onclick="quickQuery850('全体の注文を確認')">全卓の未提供</button><button type="button" onclick="quickQuery850('重複注文を確認')">複数注文</button><button id="repeatReply850" type="button" disabled onclick="repeatReply850()">再読上げ</button></div>
-<div class="serion-modes" role="group" aria-label="会話モード"><button data-serion-mode="auto" aria-pressed="true" onclick="serionSetMode900('auto')">おまかせ</button><button data-serion-mode="chat" aria-pressed="false" onclick="serionSetMode900('chat')">会話のみ</button><button data-serion-mode="search" aria-pressed="false" onclick="serionSetMode900('search')">WEB検索</button></div>
+<div class="serion-modes" role="group" aria-label="会話モード"><button data-serion-mode="sales" aria-pressed="false" onclick="serionSetMode900('sales')">営業</button><button data-serion-mode="auto" aria-pressed="true" onclick="serionSetMode900('auto')">おまかせ</button><button data-serion-mode="chat" aria-pressed="false" onclick="serionSetMode900('chat')">会話のみ</button><button data-serion-mode="search" aria-pressed="false" onclick="serionSetMode900('search')">WEB検索</button></div>
   </div>
 </div>
 
@@ -683,7 +694,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 <div class="boot-overlay" id="bootOverlay" aria-live="polite">
   <div class="boot-shell">
     <div class="boot-brand">CHARLIE</div>
-    <div class="boot-version">SERINA CORE // BOOT SEQUENCE 9.0.12</div>
+    <div class="boot-version">SERINA CORE // BOOT SEQUENCE 10.0.0</div>
     <div class="boot-reactor">
       <div class="boot-ring r1"></div><div class="boot-ring r2"></div><div class="boot-ring r3"></div>
       <div class="boot-core"></div>
@@ -729,6 +740,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 
 <div class="settings-panel" id="settingsPanel">
   <div class="settings-title">SYSTEM SETTINGS</div>
+<div class="setting-block">録音操作 <select id="input10"><option value="double">2回タップ</option><option value="single">1回タップ</option><option value="hold">長押し</option></select><p><label><input type="checkbox" id="chain10"> 営業時の連続録音（あと＋商品＋数量）</label></p></div>
 
   <div class="setting-block">
     <div class="setting-line">
@@ -811,7 +823,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     window.webkitSpeechRecognition ||
     null;
 
-  // v9.0.12 HIGH ACCURACY + iPhone SE AUDIO FIX:
+  // v10.0.0 HIGH ACCURACY + iPhone SE AUDIO FIX:
   // ウェイクワードだけWeb Speechを使用する。
   // 注文本文は必ずMediaRecorderで録音し、GAS経由のgpt-4o-transcribeで文字起こしする。
   // Web Speech / GPT Liveの注文文字列だけで登録しない。
@@ -870,7 +882,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
   var NO_SPEECH_TIMEOUT_MS = 6000;
   var END_SILENCE_MS = 850;
 
-  var APP_VERSION = "9.0.12";
+  var APP_VERSION = "10.0.0";
   var memoryStore904={},bootRun904=0,bootStarting904=false,bootTimers904=[];
   var serionSpeaking904=false;
   function storageGet904(k){try{return localStorage.getItem(k)||memoryStore904[k]||null;}catch(e){return memoryStore904[k]||null;}}
@@ -925,7 +937,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       if(run!==bootRun904||!bootStarting904)return;
       bootStarting904=false;bootActiveV850_=false;
       var el=document.getElementById('bootOverlay');if(el)el.className='boot-overlay';
-      setState('standby','STANDBY',SpeechRecognitionCtor?'チャーリーを2回タップしてください':'キャラクターの2回タップから音声入力できます');
+      setState('standby','STANDBY',SpeechRecognitionCtor?'設定した操作で録音してください':'キャラクターの2回タップから音声入力できます');
       startWakeWordRecognition_();
     },250);
   }
@@ -946,7 +958,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     updatePairingUi();
 
     if (getPairingToken()) {
-      document.getElementById("onlineText").textContent = "READY TO START V9.0.12";
+      document.getElementById("onlineText").textContent = "READY TO START V10.0.0";
     } else {
       document.getElementById("onlineText").textContent = "PAIRING NEEDED";
     }
@@ -1381,7 +1393,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 
     setTimeout(function() {
       if (state === "standby") {
-        document.getElementById("clapLabel").textContent = "DOUBLE TAP: CHARLIE";
+        document.getElementById("clapLabel").textContent = "CHARLIE • VOICE";
       }
     }, 650);
   }
@@ -1474,7 +1486,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
         setTimeout(function() {
           if (state === "standby") {
             document.getElementById("stateSub").textContent =
-              "チャーリーを2回タップしてください";
+              "設定した操作で録音してください";
 
             startWakeWordRecognition_();
           }
@@ -2078,7 +2090,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       apiRequest(
         "audio",
         {
-          audioBase64: base64,
+          follow10:blob.follow10||"",audioBase64: base64,
           mimeType: mimeType || blob.type || "audio/mp4",
           deviceId: deviceId
         },
@@ -2163,7 +2175,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       // bootstrapを一度取りこぼしてAPI OFFLINE表示になっていても、
       // 実際のAPI応答が成功したらオンライン表示へ復帰。
       document.getElementById("onlineText").textContent =
-        "SYSTEM ONLINE V9.0.12";
+        "SYSTEM ONLINE V10.0.0";
 
       setState(
         "complete",
@@ -2589,9 +2601,9 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
         }
 
         document.getElementById("onlineText").textContent =
-          data.apiReady ? "AI TRANSCRIBE V9.0.12" : "API KEY NEEDED";
+          data.apiReady ? "AI TRANSCRIBE V10.0.0" : "API KEY NEEDED";
 
-        if (SpeechRecognitionCtor) document.getElementById("clapLabel").textContent = "DOUBLE TAP: CHARLIE";
+        if (SpeechRecognitionCtor) document.getElementById("clapLabel").textContent = "CHARLIE • VOICE";
 
         var summary = data.orderSummary || {};
         document.getElementById("orderCount").textContent = summary.connected ? String(summary.openOrderCount || 0) : "--";
@@ -2629,8 +2641,8 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     if (newState === "standby") {
       document.getElementById("clapLabel").textContent =
         SpeechRecognitionCtor
-          ? "DOUBLE TAP: CHARLIE"
-          : "DOUBLE TAP: CHARLIE";
+          ? "CHARLIE • VOICE"
+          : "CHARLIE • VOICE";
     }
   }
 
@@ -2650,7 +2662,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       "STANDBY",
       subText ||
         (SpeechRecognitionCtor
-          ? "チャーリーを2回タップしてください"
+          ? "設定した操作で録音してください"
           : "キャラクターの2回タップから音声入力できます")
     );
 
@@ -2658,7 +2670,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       if (state === "standby") {
         document.getElementById("stateSub").textContent =
           SpeechRecognitionCtor
-            ? "チャーリーを2回タップしてください"
+            ? "設定した操作で録音してください"
             : "キャラクターの2回タップから音声入力できます";
 
         if (SpeechRecognitionCtor) {
@@ -2880,7 +2892,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     v814Confirm = null;
     busy = false;
     showMessage("確認が取れなかったため、登録していません。");
-    setState("standby", "STANDBY", "チャーリーを2回タップしてください");
+    setState("standby", "STANDBY", "設定した操作で録音してください");
     speak("確認が取れなかったため、登録していません。", function() {
       setTimeout(startWakeWordRecognition_, 250);
     });
@@ -3100,7 +3112,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     );
   }
 
-  // v9.0.12: すべての注文音声をgpt-4o-transcribeへ送る高精度経路。
+  // v10.0.0: すべての注文音声をgpt-4o-transcribeへ送る高精度経路。
   function sendAudioBlob(blob, mimeType) {
     busy = true;
     setState("processing", "AI TRANSCRIBING", "高精度AIで文字起こししています...");
@@ -3127,7 +3139,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       apiRequest(
         "audio_order",
         {
-          audioBase64: base64,
+          follow10:blob.follow10||"",audioBase64: base64,
           mimeType: mimeType || blob.type || "audio/mp4",
           deviceId: deviceId,
           operationId: opId
@@ -3149,7 +3161,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     try{reader.readAsDataURL(blob);}catch(e){readFailure852('AUDIO_READ_THROW');}
   }
 
-  // v9.0.12: iPhone SafariでJSONPのload/errorが返らない場合も、
+  // v10.0.0: iPhone SafariでJSONPのload/errorが返らない場合も、
   // 1回ごとの監視タイマーと全体タイマーで必ず次へ進む。
   function pollRequestResult_(requestId, callback, timeoutMs) {
     var startedAt = Date.now();
@@ -3246,7 +3258,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     var transcript = String(result.normalizedTranscript || result.transcript || "").trim();
     showMessage(transcript ? ("認識：" + transcript + "\n\n" + message) : message);
 
-    document.getElementById("onlineText").textContent = "AI TRANSCRIBE V9.0.12";
+    document.getElementById("onlineText").textContent = "AI TRANSCRIBE V10.0.0";
     if (ok) setState("complete", "COMPLETE", "ORDER TURBO");
     else setState("error", "ERROR", result.resultUnknown ? "RESULT UNKNOWN" : "注文内容を確認してください");
 
@@ -3328,7 +3340,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 
 
   // =====================================================
-  // SERINA JARVIS v9.0.12 HIGH ACCURACY AI ORDER
+  // SERINA JARVIS v10.0.0 HIGH ACCURACY AI ORDER
   // - Wake word: local Web Speech
   // - Command body: MediaRecorder -> GAS -> gpt-4o-transcribe
   // - Menu / VoiceAliases / Tables: AI transcription context + deterministic validation
@@ -3374,7 +3386,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     var tc = liveIndexV822_ && liveIndexV822_.tables ? liveIndexV822_.tables.length : 0;
     document.getElementById("clapLabel").textContent = "PRELOAD " + pc + " MENU / " + tc + " TABLES";
 
-    // v9.0.12: GPT Liveは起動しない。注文本文は録音後に高精度AI文字起こしへ送る。
+    // v10.0.0: GPT Liveは起動しない。注文本文は録音後に高精度AI文字起こしへ送る。
   }
 
   function buildLiveContextV82_() {
@@ -3842,7 +3854,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     if (liveReadyV82_) return;
     liveReadyV82_ = true;
     liveConnectingV82_ = false;
-    document.getElementById("onlineText").textContent = "LIVE READY V9.0.12";
+    document.getElementById("onlineText").textContent = "LIVE READY V10.0.0";
     document.getElementById("clapLabel").textContent = "WAKE WORD + GPT LIVE";
     sendLiveEventV82_({
       type: "session.instructions.append",
@@ -3899,7 +3911,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     if (!sourceTrack) return;
 
     liveConnectingV82_ = true;
-    document.getElementById("onlineText").textContent = "LIVE WARMING V9.0.12";
+    document.getElementById("onlineText").textContent = "LIVE WARMING V10.0.0";
 
     try {
       var pc = new RTCPeerConnection();
@@ -3942,7 +3954,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
                 if (livePcV82_ !== pc) return;
                 if (!result || result.success !== true || !result.answerSdp) {
                   closeLiveV82_(true);
-                  document.getElementById("onlineText").textContent = "LIVE FALLBACK V9.0.12";
+                  document.getElementById("onlineText").textContent = "LIVE FALLBACK V10.0.0";
                   return;
                 }
                 pc.setRemoteDescription({type:"answer", sdp:String(result.answerSdp)}).catch(function(){
@@ -4092,7 +4104,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     return true;
   }
 
-  // v9.0.12: Wake word stays on Web Speech, but every order body is recorded
+  // v10.0.0: Wake word stays on Web Speech, but every order body is recorded
   // and sent to gpt-4o-transcribe. GPT Live/Web Speech text never registers an order.
   var beginFastVoiceInputBaseV82_ = beginFastVoiceInput_;
   beginFastVoiceInput_ = function() {
@@ -4140,7 +4152,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
   window.addEventListener('orientationchange',viewport850);
   if(window.visualViewport) window.visualViewport.addEventListener('resize',viewport850);
   viewport850();
-  // v9.0.12: PCM-first on iOS, VAD from the recorded samples, bounded preparation.
+  // v10.0.0: PCM-first on iOS, VAD from the recorded samples, bounded preparation.
   var agentMonitorSource852=null;
   function isIos852(){return /iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
   function captureUi850(on){document.getElementById('captureControls850').style.display=on?'flex':'none';}
@@ -4196,7 +4208,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
         acknowledgeCapture854(c);
       }
       recordLevel852(c,Math.sqrt(sum/a.length),1000*a.length/c.rate,c.lastFrame);
-      if(c.heard&&c.silenceMs>=1000)window.finishVoice850();
+      if(c.heard&&!holding10&&c.silenceMs>=(Date.now()-c.started>4000?1900:1150))window.finishVoice850();
     };
     c.source.connect(c.node);c.node.connect(c.gain);c.gain.connect(audioContext.destination);c.mode='WAV';
   }
@@ -4253,7 +4265,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     if(!blob||blob.size<256){failCapture852(c,'AUDIO_EMPTY','マイクから録音データを取得できませんでした。Safariのキャラクターの2回タップから再度お試しください。');return;}
     c.done=true;cleanCapture850(c);commandModeActive=false;
     if(c.cancelled)return;
-    sendAudioBlob(blob,blob.type);
+    blob.follow10=next10;sendAudioBlob(blob,blob.type);
   }
   function beginCapture852(c){
     if(c.done)return;serionStop900();clearTimeout(c.prepareWatch);
@@ -4295,10 +4307,10 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
         return;
       }
       document.getElementById('recordStatus850').textContent=(elapsed/1000).toFixed(1)+'秒・'+(c.heard?'音声検出／話し終わると自動送信':'音声を待っています');
-      if(c.heard&&c.silenceMs>=1000)window.finishVoice850();
+      if(c.heard&&!holding10&&c.silenceMs>=(Date.now()-c.started>4000?1900:1150))window.finishVoice850();
       else if(!c.heard&&elapsed>=8000)failCapture852(c,'NO_SPEECH','声を確認できませんでした。マイクに近づいてもう一度お話しください。');
     },100);
-    c.limitWatch=setTimeout(function(){if(!c.done&&!c.stopping){if(c.heard)window.finishVoice850();else failCapture852(c,'NO_SPEECH','声を確認できませんでした。');}},20000);
+    c.limitWatch=setTimeout(function(){if(!c.done&&!c.stopping){if(c.heard)window.finishVoice850();else failCapture852(c,'NO_SPEECH','声を確認できませんでした。');}},30000);
   }
   function acknowledgeCapture854(c){
     if(!c.needsAck||c.ackStarted||c.done||c.stopping)return;
@@ -4310,7 +4322,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       c.voiceMs=0;c.silenceMs=0;c.heard=false;c.lastVoice=0;
       c.started=Date.now();c.lastTick=c.started;
       clearTimeout(c.limitWatch);
-      c.limitWatch=setTimeout(function(){if(!c.done&&!c.stopping){if(c.heard)window.finishVoice850();else failCapture852(c,'NO_SPEECH','声を確認できませんでした。');}},20000);
+      c.limitWatch=setTimeout(function(){if(!c.done&&!c.stopping){if(c.heard)window.finishVoice850();else failCapture852(c,'NO_SPEECH','声を確認できませんでした。');}},30000);
       setState('listening','LISTENING','どうぞ。話し終わると自動送信します');
       document.getElementById('recordStatus850').textContent='録音中・話し終わると自動送信';
     }
@@ -4486,7 +4498,7 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
   try{serionFixed900.forEach(function(t,i){var s=storageGet904('serionVoice900_'+i);if(serionClipValid912(s))serionClips900[t]=s;else if(s)storageRemove904('serionVoice900_'+i);});}catch(ignore){}
   window.serionSetMode900=function(mode){
     if(busy||agentCapture850)return;
-    serionMode900=mode;
+    end10();serionMode900=mode;
     document.querySelectorAll('[data-serion-mode]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-serion-mode')===mode?'true':'false');});
     document.getElementById('wakeStatus901').textContent='チャーリーを2回タップして'+(mode==='search'?'調べたいことを話してね':mode==='chat'?'話しかけてね':'注文・会話を話してね');
   };
@@ -4496,7 +4508,10 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
     data=data||{};
     if(/^(order_fast|audio_order|command)$/.test(action)){data.conversationHistory=JSON.stringify(serionHistory900);data.serionMode=serionMode900;}
     var inputText=data.text;
+    if(action==='audio_order'){next10='';}
     return serionApiBase900(action,data,function(r){
+      if(action==='audio_order'&&serionMode900==='sales'&&chain10.checked&&input10.value!=='hold'&&r&&r.success&&r.action==='ADD'&&r.table10&&!r.shadow&&!r.resultUnknown&&!r.noMutation&&!r.confirmationRequired&&!document.hidden)again10(r.table10);
+      else if(action==='audio_order')end10();
       if(r&&r.conversation&&r.success){
         serionHistory900.push({role:'user',content:String(r.transcript||inputText||'').slice(0,1800)},{role:'assistant',content:String(r.message||'').slice(0,1800)});
         serionHistory900=serionHistory900.slice(-8);
@@ -4668,10 +4683,10 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
       if(micReady&&!bootActiveV850_)resumeStandby904=true;
       serionSpeaking904=false;pauseAudio911();
     }else if(resumeStandby904&&!busy&&!agentCapture850&&!v814Confirm&&!bootActiveV850_){
-      resumeStandby904=false;returnToStandby('チャーリーを2回タップしてください');
+      resumeStandby904=false;returnToStandby('設定した操作で録音してください');
     }
   });
-  // v9.0.12: touch activation only; no background wake-name recognition.
+  // v10.0.0: touch activation only; no background wake-name recognition.
   var wake901={blocked:false,failures:0,captureErrors:0};
   function stopWakeWordRecognition_(){
     clearTimeout(wakeRestartTimer);wakeRestartTimer=null;
@@ -4690,14 +4705,49 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
   function petTap907(){
     if(document.hidden||bootActiveV850_||bootStarting904||!micReady||busy||agentCapture850||v814Confirm){tapAt907=0;return;}
     var now=Date.now();
-    if(!tapAt907||now-tapAt907>550){tapAt907=now;petFeedback907('peek');return;}
+    if(input10.value==='double'&&(!tapAt907||now-tapAt907>550)){tapAt907=now;petFeedback907('peek');return;}
     tapAt907=0;
     agentSpeechSerial850++;serionSpeaking904=false;serionStop900();
     if(window.speechSynthesis)window.speechSynthesis.cancel();
     stopWakeWordRecognition_();startCapture850(true);
     if(agentCapture850)petFeedback907('happy');
   }
-  pet907.addEventListener('click',petTap907);
+  var input10=document.getElementById('input10'),chain10=document.getElementById('chain10'),stop10=document.getElementById('stop10'),holding10=false,next10='',timer10,active10=null;
+  input10.value=storageGet904('gesture10')||'double';
+  function end10(){
+    clearInterval(timer10);next10='';stop10.hidden=true;
+    if(active10&&agentCapture850===active10&&!active10.stopping)window.cancelVoice850();
+    active10=null;
+  }
+  function again10(table){
+    end10();stop10.hidden=false;stop10.textContent=table+'・次は「あと…」／タップで終了';
+    var until=Date.now()+15000;
+    timer10=setInterval(function(){
+      if(document.hidden||Date.now()>until||v814Confirm||!micReady){end10();return;}
+      if(busy||agentCapture850||serionSpeaking904||state!=='standby')return;
+      clearInterval(timer10);next10=table;startCapture850(false);active10=agentCapture850;
+      var ref=active10;
+      if(!ref){end10();return;}
+      stop10.textContent=table+'・追加録音中／タップで終了';
+      timer10=setInterval(function(){
+        if(agentCapture850!==ref||ref.stopping){clearInterval(timer10);stop10.hidden=true;active10=null;next10='';}
+        else if(!ref.heard&&Date.now()-ref.started>5500)end10();
+      },150);
+    },250);
+  }
+  stop10.onclick=end10;
+  input10.onchange=function(){end10();storageSet904('gesture10',input10.value);hint10();};
+  chain10.onchange=end10;
+  function hint10(){pet907.setAttribute('aria-label',input10.options[input10.selectedIndex].text+'で録音');}
+  hint10();
+  document.addEventListener('visibilitychange',function(){if(document.hidden){holding10=false;end10();}});
+  pet907.addEventListener('click',function(){if(input10.value!=='hold'&&!agentCapture850){end10();petTap907();}});
+  pet907.addEventListener('pointerdown',function(e){
+    if(input10.value!=='hold'||!e.isPrimary||agentCapture850||busy)return;
+    e.preventDefault();end10();pet907.setPointerCapture(e.pointerId);holding10=true;petTap907();
+  });
+  pet907.addEventListener('pointerup',function(){if(holding10){holding10=false;if(agentCapture850)window.finishVoice850();}});
+  pet907.addEventListener('pointercancel',function(){if(holding10){holding10=false;if(agentCapture850)window.cancelVoice850();}});
   pet907.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();petTap907();}});
   document.addEventListener('visibilitychange',function(){tapAt907=0;clearTimeout(tapFeedbackTimer907);pet907.removeAttribute('data-tap-feedback');});
 
@@ -4705,3 +4755,4 @@ html[data-serion-hidden=true] .serion-pet *{animation-play-state:paused!importan
 </script>
 </body>
 </html>
+
